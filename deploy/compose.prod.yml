@@ -1,0 +1,73 @@
+# Production stack. Images are built by GitHub Actions and published to ghcr.io.
+# On the server, in this directory:  ./update.sh   (or: docker compose -f compose.prod.yml up -d)
+# All settings and secrets come from .env (see .env.example); never commit .env.
+name: ${APP_NAME:-app}
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+
+  backend:
+    image: ${IMAGE_PREFIX:?set IMAGE_PREFIX in .env}-backend:${TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/app
+      DB_USER: app
+      DB_PASSWORD: ${DB_PASSWORD}
+      SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: "5"
+    mem_limit: 512m
+
+  web:
+    image: ${IMAGE_PREFIX}-web:${TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: 64m
+
+  # daily database dump into ./backups, kept for 14 days
+  backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: app
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: app
+    volumes:
+      - ./backups:/backups
+      - ./backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    mem_limit: 64m
+
+volumes:
+  db:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,35 @@
+# Project rules
+
+This app is built with [Unicodely Software Factory](https://github.com/ninjavaz/unicodely-software-factory).
+Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf:deploy`] ↺
+
+## Source of truth
+- What to build: `docs/brief.md`. How it looks: `docs/design.md`. Current work: `openspec/changes/`.
+- Build only what the brief and the current OpenSpec change ask for. Anything else: ask first.
+- When a request conflicts with the brief, say so and ask. Never change the brief silently.
+
+## Stack (fixed, do not swap or add frameworks)
+- Frontend `frontend/`: Angular 22 (standalone, signals, zoneless), Tailwind 4, Spartan UI.
+  UI components live in `frontend/src/ui` (alias `@ui/*`); add new ones with
+  `npx ng g @spartan-ng/cli:ui --name=<component>`. Use design tokens from `src/styles.css`, no hard-coded colors.
+- Backend `backend/`: Spring Boot 4.1, Java 25, Spring Data JPA, Flyway, PostgreSQL 18.
+  One module, packages per feature. Flyway owns the schema: new change = new file `V<n>__<what>.sql`,
+  never edit an applied migration. REST under `/api`.
+- Runtime: Docker Compose, Caddy (`deploy/`). Images are built by GitHub Actions and published to ghcr.io.
+- New dependency only when the task cannot be done reasonably without it. Say why.
+
+## How to work
+- Small steps. Tests first, then code. Never change a test just to make it pass.
+- After each task run the build and tests: `cd backend && ./mvnw verify`, `cd frontend && npx ng build && npx ng test --watch=false`.
+- Simple over clever: no premature abstractions, no unused code, no code "for later".
+- Everything in the repo (code, comments, docs, commits, PRs) is in English.
+
+## Git
+- Conventional Commits: `<type>(<scope>): <subject>`, types feat fix docs style refactor perf test build ci chore revert,
+  first line up to 100 characters. Checked by `.githooks/commit-msg` and CI.
+- `main` = production, `develop` = integration. One branch and one PR per OpenSpec change, PR closes its issues.
+
+## Run locally
+- Database: `docker compose -f compose.dev.yml up -d` (Postgres on port 5433)
+- Backend: `cd backend && ./mvnw` (http://localhost:8080)
+- Frontend: `cd frontend && npm install && npm start` (http://localhost:4200, proxies `/api` to the backend)

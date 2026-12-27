@@ -1,0 +1,8 @@
+# Local development settings (profile "dev"), used by `./mvnw`.
+# Lives in ./config so Spring Boot picks it up from the working directory, but it is NOT packaged into the jar.
+# Database: compose.dev.yml in the repository root (docker compose -f compose.dev.yml up -d).
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/app
+    username: app
+    password: app

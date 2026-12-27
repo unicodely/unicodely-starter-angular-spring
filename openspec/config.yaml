@@ -1,0 +1,28 @@
+schema: spec-driven
+skillsScope: project
+
+# Project context, shown to the AI when it writes OpenSpec artifacts. Product details: docs/brief.md.
+context: |
+  Web app built with Unicodely Software Factory. Fixed stack (do not propose other technologies):
+  Angular 22 (standalone, signals, zoneless), Tailwind 4, Spartan UI (src/ui, alias @ui/*);
+  Spring Boot 4.1, Java 25, Spring Data JPA, Flyway, PostgreSQL 18; Docker Compose with Caddy.
+  Tests: backend integration tests with Testcontainers, frontend unit tests with Vitest.
+  Scope comes only from docs/brief.md. Anything outside it needs the user's approval first.
+
+rules:
+  proposal:
+    - Name the brief feature (MVP scope row) the change covers.
+    - State what is out of scope.
+  tasks:
+    - Order - Flyway migration, backend with tests, frontend with tests.
+    - Write tests from the requirements first, then the implementation. Never change a test just to make it pass.
+    - Keep tasks small (about 200 lines of diff); run the full build after each task.
+    - One task = one GitHub issue.
+
+operations:
+  apply:
+    guidance:
+      - Ask instead of guessing when a requirement is unclear or conflicts with the code.
+  archive:
+    guidance:
+      - List the assumptions made in the change before archiving.
