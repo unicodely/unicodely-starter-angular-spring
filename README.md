@@ -1,13 +1,13 @@
 # Unicodely starter: Angular + Spring Boot
 
-Starter repository for apps built with [Unicodely Software Factory](https://github.com/ninjavaz/unicodely-software-factory).
+Starter repository for apps built with [Unicodely Software Factory](https://github.com/unicodely/unicodely-software-factory).
 It runs out of the box: an Angular page that calls a Spring Boot API backed by PostgreSQL, packed into Docker images
 and deployed with one script.
 
 ## Start a new app
 
 ```sh
-gh repo create my-app --public --template ninjavaz/unicodely-starter-angular-spring --clone
+gh repo create my-app --private --template unicodely/unicodely-starter-angular-spring --clone
 cd my-app
 git config core.hooksPath .githooks
 claude

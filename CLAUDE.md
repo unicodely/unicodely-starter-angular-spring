@@ -1,6 +1,6 @@
 # Project rules
 
-This app is built with [Unicodely Software Factory](https://github.com/ninjavaz/unicodely-software-factory).
+This app is built with [Unicodely Software Factory](https://github.com/unicodely/unicodely-software-factory).
 Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf:deploy`] ↺
 
 ## Source of truth
