@@ -13,7 +13,9 @@ Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf
   UI components live in `frontend/src/ui` (alias `@ui/*`); add new ones with
   `npx ng g @spartan-ng/cli:ui --name=<component>`. Use design tokens from `src/styles.css`, no hard-coded colors.
 - Backend `backend/`: Spring Boot 4.1, Java 25, Spring Data JPA, Flyway, PostgreSQL 18.
-  One module, packages per feature. Flyway owns the schema: new change = new file `V<n>__<what>.sql`,
+  One module, packages per feature. The base package `com.example.app` (and `groupId`/`artifactId` in `pom.xml`)
+  is a placeholder: rename it to the app's own package before the first feature, in one commit.
+  Flyway owns the schema: new change = new file `V<n>__<what>.sql`,
   never edit an applied migration. REST under `/api`.
 - Runtime: Docker Compose, Caddy (`deploy/`). Images are built by GitHub Actions and published to ghcr.io.
 - New dependency only when the task cannot be done reasonably without it. Say why.
