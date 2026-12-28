@@ -29,7 +29,7 @@ Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf
 ## Git
 - Conventional Commits: `<type>(<scope>): <subject>`, types feat fix docs style refactor perf test build ci chore revert,
   first line up to 100 characters. Checked by `.githooks/commit-msg` and CI.
-- `main` = production, `develop` = integration. One branch and one PR per OpenSpec change, PR closes its issues.
+- `main` = production, `develop` = integration. One branch per OpenSpec change and one PR per stage of its tasks; the PR closes that stage's issues.
 
 ## Run locally
 - Database: `docker compose -f compose.dev.yml up -d` (Postgres on port 5433)
