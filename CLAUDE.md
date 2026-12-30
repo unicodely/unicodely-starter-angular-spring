@@ -4,8 +4,8 @@ This app is built with [Unicodely Software Factory](https://github.com/unicodely
 Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf:deploy`] ↺
 
 ## Source of truth
-- What to build: `docs/brief.md`. How it looks: `docs/design.md`. Current work: `openspec/changes/`.
-- Build only what the brief and the current OpenSpec change ask for. Anything else: ask first.
+- What to build: `docs/brief.md`. How it looks: `docs/design.md`. Current work: the newest spec in `docs/specs/` and its GitHub issues.
+- Build only what the brief and the current spec ask for. Anything else: ask first.
 - When a request conflicts with the brief, say so and ask. Never change the brief silently.
 
 ## Stack (fixed, do not swap or add frameworks)
@@ -29,7 +29,7 @@ Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf
 ## Git
 - Conventional Commits: `<type>(<scope>): <subject>`, types feat fix docs style refactor perf test build ci chore revert,
   first line up to 100 characters. Checked by `.githooks/commit-msg` and CI.
-- `main` = production, `develop` = integration. One branch per OpenSpec change and one PR per stage of its tasks; the PR closes that stage's issues.
+- `main` = production, `develop` = integration. One branch per spec and one PR per stage; the PR closes that stage's issues.
 
 ## Run locally
 - Database: `docker compose -f compose.dev.yml up -d` (Postgres on port 5433)
