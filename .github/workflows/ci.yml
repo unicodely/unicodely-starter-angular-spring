@@ -1,4 +1,4 @@
-# Tests on every pull request and push. On main and develop it also publishes the Docker images to ghcr.io:
+# Tests and security scans on every pull request and push. On main and develop it also publishes the Docker images to ghcr.io:
 #   main    -> ghcr.io/<owner>/<repo>-{backend,web}:latest and :<commit sha>
 #   develop -> ghcr.io/<owner>/<repo>-{backend,web}:develop and :<commit sha>
 name: CI
@@ -68,9 +68,39 @@ jobs:
       - run: npx ng build
       - run: npx ng test --watch=false
 
+  # a leaked secret, or a serious vulnerability that already has a fix, fails the pull request and stops the images.
+  # Open source scanners, run from images pinned by digest: no GitHub plan, licence or token needed.
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # whole git history: a secret deleted in a later commit is still leaked and has to be replaced
+      - name: Secrets (Gitleaks 8.30.1)
+        run: >
+          docker run --rm -v "$PWD:/repo"
+          zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --verbose --no-banner
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      # Trivy reads the Maven dependency tree from ~/.m2; without it, Maven Central rate-limits the scan
+      - run: ./mvnw -B -q dependency:go-offline
+        working-directory: backend
+      # dependencies that ship with the app; npm devDependencies are skipped
+      - name: Dependencies (Trivy 0.77.0)
+        run: >
+          docker run --rm -v "$PWD:/repo:ro" -v "$HOME/.m2:/root/.m2:ro"
+          aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+          --ignorefile /repo/.trivyignore --no-progress /repo
+
   publish:
     if: github.event_name == 'push'
-    needs: [backend, frontend]
+    needs: [backend, frontend, security]
     runs-on: ubuntu-latest
     permissions:
       contents: read
