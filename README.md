@@ -46,6 +46,7 @@ Every push to `main` builds the images. On the server: [docs/deploy.md](docs/dep
 frontend/        Angular app (UI components in src/ui)
 backend/         Spring Boot API (migrations in src/main/resources/db/migration)
 deploy/          production compose, Caddyfile, update.sh
-docs/            brief, design and specs (created by /usf:brief, /usf:design, /usf:spec)
+docs/            brief and specs (created by /usf:brief and /usf:spec)
+DESIGN.md        look of the app (created by /usf:design)
 CLAUDE.md        rules every Claude Code session follows
 ```

@@ -4,7 +4,7 @@ This app is built with [Unicodely Software Factory](https://github.com/unicodely
 Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf:deploy`] ↺
 
 ## Source of truth
-- What to build: `docs/brief.md`. How it looks: `docs/design.md`. Current work: the newest spec in `docs/specs/` and its GitHub issues.
+- What to build: `docs/brief.md`. How it looks: `DESIGN.md` (created by /usf:design). Current work: the newest spec in `docs/specs/` and its GitHub issues.
 - Build only what the brief and the current spec ask for. Anything else: ask first.
 - When a request conflicts with the brief, say so and ask. Never change the brief silently.
 
