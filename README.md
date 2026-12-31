@@ -36,6 +36,14 @@ cd backend && ./mvnw                       # API on :8080
 cd frontend && npm install && npm start    # app on :4200
 ```
 
+## Security
+
+- The API is closed by default. Public addresses are listed in `SecurityConfig.java`; the start page and health check work without signing in.
+- CI scans the git history for secrets (Gitleaks) and the shipped dependencies for serious vulnerabilities that have a fix (Trivy).
+  When it finds something, the check fails and no images are published.
+- To also block the merge button, require the `security` check in Settings → Rules → Rulesets.
+  A new repo does not get this from the template, and private repos need a paid GitHub plan for it.
+
 ## Deploy
 
 Every push to `main` builds the images. On the server: [docs/deploy.md](docs/deploy.md).

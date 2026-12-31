@@ -26,6 +26,13 @@ Flow: `/usf:brief` → `/usf:design` → [`/usf:spec` → `/usf:build` → `/usf
 - Simple over clever: no premature abstractions, no unused code, no code "for later".
 - Everything in the repo (code, comments, docs, commits, PRs) is in English.
 
+## Security
+- Every API address needs a signed-in user unless `backend/.../security/SecurityConfig.java` lists it as public.
+  Make an address public only when the brief or the spec says so. If the brief says sign-in "none", list the app's addresses there.
+- Never turn off the login requirement or CSRF to make something work.
+- Secrets never go into the repo, not even in tests. A secret that was committed is leaked: replace it, deleting it is not enough.
+- CI job `security` red = do not merge. Update the dependency; accept a vulnerability in `.trivyignore` only with the user's OK.
+
 ## Git
 - Conventional Commits: `<type>(<scope>): <subject>`, types feat fix docs style refactor perf test build ci chore revert,
   first line up to 100 characters. Checked by `.githooks/commit-msg` and CI.
